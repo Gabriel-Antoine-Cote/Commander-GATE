@@ -148,182 +148,182 @@ gate:
 
   process_components:
     Bremsstrahlung:
-      particles: ["all", "e+", "e-"]
+      particles: ["All", "e+", "e-"]
       models: ["StandardModel", "LivermoreModel", "PenelopeModel"]
       data_sets: []
 
     Cerenkov:
-      particles: ["all", "e+", "e-", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
+      particles: ["All", "e+", "e-", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
       models: []
       data_sets: []
 
     Compton:
-      particles: ["all", "gamma"]
+      particles: ["All", "gamma"]
       models: ["StandardModel", "LivermoreModel", "LivermorePolarizedModel", "PenelopeModel"]
       data_sets: []
 
     Decay:
-      particles: ["all", "mu+", "mu-", "tau+", "tau-", "sigma0", "anti_sigma0", "pi+", "pi-", "pi0", "kaon+", "kaon-", "kaon0L", "kaon0S", "sigma+", "sigma-", "neutron", "lambda", "anti_lambda", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "xi0", "anti_xi0"]
+      particles: ["All", "mu+", "mu-", "tau+", "tau-", "sigma0", "anti_sigma0", "pi+", "pi-", "pi0", "kaon+", "kaon-", "kaon0L", "kaon0S", "sigma+", "sigma-", "neutron", "lambda", "anti_lambda", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "xi0", "anti_xi0"]
       models: []
       data_sets: []
 
     ElectronIonisation:
-      particles: ["all", "e+", "e-"]
+      particles: ["All", "e+", "e-"]
       models: ["StandardModel", "LivermoreModel", "PenelopeModel"]
       data_sets: []
 
     Fictitious:
-      particles: ["all", "gamma"]
+      particles: ["All", "gamma"]
       models: []
       data_sets: []
 
     Fission:
-      particles: ["all", "neutron"]
+      particles: ["All", "neutron"]
       models: ["G4LFission", "G4NeutronHPFission", "G4NeutronHPorLFission"]
       data_sets: ["G4HadronFissionDataSet", "G4NeutronHPFissionData"]
 
     GammaConversion:
-      particles: ["all", "gamma"]
+      particles: ["All", "gamma"]
       models: ["StandardModel", "LivermoreModel", "LivermorePolarizedModel", "PenelopeModel"]
       data_sets: []
 
     NeutronCapture:
-      particles: ["all", "neutron"]
+      particles: ["All", "neutron"]
       models: ["G4LCapture", "G4NeutronHPCapture", "G4NeutronHPorLCapture"]
       data_sets: ["G4HadronCaptureDataSet", "G4NeutronHPCaptureData"]
 
     HadronElastic:
-      particles: ["all", "sigma0", "anti_sigma0", "pi+", "pi-", "pi0", "kaon+", "kaon-", "kaon0L", "kaon0S", "sigma+", "sigma-", "proton", "anti_proton", "neutron", "anti_neutron", "lambda", "anti_lambda", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "xi0", "anti_xi0", "deuteron", "triton", "He3", "alpha", "GenericIon"]
+      particles: ["All", "sigma0", "anti_sigma0", "pi+", "pi-", "pi0", "kaon+", "kaon-", "kaon0L", "kaon0S", "sigma+", "sigma-", "proton", "anti_proton", "neutron", "anti_neutron", "lambda", "anti_lambda", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "xi0", "anti_xi0", "deuteron", "triton", "He3", "alpha", "GenericIon"]
       models: ["G4LElastic", "G4NeutronHPElastic", "G4NeutronHPorLElastic", "G4ElasticHadrNucleusHE", "G4LEpp", "G4LEnp", "G4HadronElastic"]
       data_sets: ["G4HadronElasticDataSet", "G4NeutronHPElasticData"]
 
     HadronIonisation:
-      particles: ["all", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
+      particles: ["All", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
       models: []
       data_sets: []
 
     IonInelastic:
-      particles: ["all", "GenericIon", "alpha", "deuteron", "triton"]
+      particles: ["All", "GenericIon", "alpha", "deuteron", "triton"]
       models: ["G4BinaryLightIonReaction", "G4WilsonAbrasionModel", "G4LEDeuteronInelastic", "G4LETritonInelastic", "G4LEAlphaInelastic", "G4QMDReaction"]
       data_sets: ["G4TripathiCrossSection", "G4IonsKoxCrossSection", "G4IonsShenCrossSection", "G4IonsSihverCrossSection", "G4TripathiLightCrossSection", "G4HadronInelasticDataSet"]
 
     IonIonisation:
-      particles: ["all", "GenericIon", "alpha", "deuteron", "triton", "He3"]
+      particles: ["All", "GenericIon", "alpha", "deuteron", "triton", "He3"]
       models: []
       data_sets: []
 
     MuBremsstrahlung:
-      particles: ["all", "mu+", "mu-"]
+      particles: ["All", "mu+", "mu-"]
       models: []
       data_sets: []
 
     MuIonisation:
-      particles: ["all", "mu+", "mu-"]
+      particles: ["All", "mu+", "mu-"]
       models: []
       data_sets: []
 
     MuPairProduction:
-      particles: ["all", "mu+", "mu-"]
+      particles: ["All", "mu+", "mu-"]
       models: []
       data_sets: []
 
     NanoAbsorption:
-      particles: ["all", "opticalphoton"]
+      particles: ["All", "opticalphoton"]
       models: []
       data_sets: []
 
     NeutronInelastic:
-      particles: ["all", "neutron"]
+      particles: ["All", "neutron"]
       models: ["G4LENeutronInelastic", "G4BertiniCascade", "G4BinaryCascade", "GateBinaryCascade", "PreCompound", "LeadingParticleBias", "G4NeutronHPInelastic", "G4NeutronHPorLEInelastic"]
       data_sets: ["G4HadronInelasticDataSet", "G4NeutronInelasticCrossSection", "G4NeutronHPInelasticData"]
 
     OpticalAbsorption:
-      particles: ["all", "opticalphoton"]
+      particles: ["All", "opticalphoton"]
       models: []
       data_sets: []
 
     OpticalBoundary:
-      particles: ["all", "opticalphoton"]
+      particles: ["All", "opticalphoton"]
       models: []
       data_sets: []
 
     OpticalMie:
-      particles: ["all", "opticalphoton"]
+      particles: ["All", "opticalphoton"]
       models: []
       data_sets: []
 
     OpticalRayleigh:
-      particles: ["all", "opticalphoton"]
+      particles: ["All", "opticalphoton"]
       models: []
       data_sets: []
 
     OpticalWLS:
-      particles: ["all", "opticalphoton"]
+      particles: ["All", "opticalphoton"]
       models: []
       data_sets: []
 
     PhotoElectric:
-      particles: ["all", "gamma"]
+      particles: ["All", "gamma"]
       models: ["StandardModel", "LivermoreModel", "PenelopeModel"]
       data_sets: []
 
     PionMinusInelastic:
-      particles: ["all", "pi-"]
+      particles: ["All", "pi-"]
       models: ["G4LEPionMinusInelastic", "G4BertiniCascade", "G4BinaryCascade", "LeadingParticleBias"]
       data_sets: ["G4HadronInelasticDataSet", "G4PiNuclearCrossSection"]
 
     PionPlusInelastic:
-      particles: ["all", "pi+"]
+      particles: ["All", "pi+"]
       models: ["G4LEPionPlusInelastic", "G4BertiniCascade", "G4BinaryCascade", "LeadingParticleBias"]
       data_sets: ["G4HadronInelasticDataSet", "G4PiNuclearCrossSection"]
 
     PositronAnnihilation:
-      particles: ["all", "e+"]
+      particles: ["All", "e+"]
       models: []
       data_sets: []
 
     G4PositronAnnihilation:
-      particles: ["all", "e+"]
+      particles: ["All", "e+"]
       models: ["StandardModel", "PenelopeModel"]
       data_sets: []
 
     ProtonInelastic:
-      particles: ["all", "proton"]
+      particles: ["All", "proton"]
       models: ["G4LEProtonInelastic", "G4BertiniCascade", "G4BinaryCascade", "GateBinaryCascade", "PreCompound", "LeadingParticleBias", "G4QMDReaction"]
       data_sets: ["G4HadronInelasticDataSet", "G4ProtonInelasticCrossSection"]
 
     RadioactiveDecay:
-      particles: ["all", "GenericIon"]
+      particles: ["All", "GenericIon"]
       models: []
       data_sets: []
 
     RayleighScattering:
-      particles: ["all", "gamma"]
+      particles: ["All", "gamma"]
       models: ["LivermoreModel", "LivermorePolarizedModel", "PenelopeModel"]
       data_sets: []
 
     Scintillation:
-      particles: ["all", "e+", "e-", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon", "neutron", "gamma"]
+      particles: ["All", "e+", "e-", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon", "neutron", "gamma"]
       models: []
       data_sets: []
 
     SingleScattering:
-      particles: ["all", "e+", "e-", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
+      particles: ["All", "e+", "e-", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
       models: []
       data_sets: []
 
     XrayBoundary:
-      particles: ["all", "gamma"]
+      particles: ["All", "gamma"]
       models: []
       data_sets: []
 
     eMultipleScattering:
-      particles: ["all", "e+", "e-"]
+      particles: ["All", "e+", "e-"]
       models: ["UrbanModel"]
       data_sets: []
 
     hMultipleScattering:
-      particles: ["all", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
+      particles: ["All", "mu+", "mu-", "tau+", "tau-", "pi+", "pi-", "kaon+", "kaon-", "sigma+", "sigma-", "proton", "anti_proton", "xi-", "anti_xi-", "anti_sigma+", "anti_sigma-", "omega-", "anti_omega-", "deuteron", "triton", "He3", "alpha", "GenericIon"]
       models: []
       data_sets: []
 
@@ -332,12 +332,11 @@ gate:
       box:
         - label_list:
           - label: "X Length"
-            macro: "setXLength"
-            multiplicity: False
+            macro: "geometry/setXLength"
           - label: "Y Length"
-            macro: "setYLength"
+            macro: "geometry/setYLength"
           - label: "Z Length"
-            macro: "setZLength"
+            macro: "geometry/setZLength"
           property:
             type: text
             default_value: [0]
@@ -347,9 +346,9 @@ gate:
       sphere:
         - label_list:
           - label: "Internal Radius"
-            macro: "setRmin"
+            macro: "geometry/setRmin"
           - label: "External Radius"
-            macro: "setRmax"
+            macro: "geometry/setRmax"
           property:
           type: text
           default_value: [0]
@@ -357,13 +356,13 @@ gate:
           default_unit_index: 3
         - label_list:
           - label: "Start Phi Angle"
-            macro: "setPhiStart"
+            macro: "geometry/setPhiStart"
           - label: "Phi Angular Span"
-            macro: "setDeltaPhi"
+            macro: "geometry/setDeltaPhi"
           - label: "Start Theta Angle"
-            macro: "setThetaStart"
+            macro: "geometry/setThetaStart"
           - label: "Theta Angular Span"
-            macro: "setDeltaTheta"
+            macro: "geometry/setDeltaTheta"
           property:
           type: text
           default_value: [0]
@@ -373,11 +372,11 @@ gate:
       cylinder:
         - label_list:
           - label: "Internal Radius"
-            macro: "setRmin"
+            macro: "geometry/setRmin"
           - label: "External Radius"
-            macro: "setRmax"
+            macro: "geometry/setRmax"
           - label: "Height"
-            macro: "setHeight"
+            macro: "geometry/setHeight"
           property:
           type: text
           default_value: [0]
@@ -385,9 +384,9 @@ gate:
           default_unit_index: 3
         - label_list:
           - label: "Start Phi Angle"
-            macro: "setPhiStart"
+            macro: "geometry/setPhiStart"
           - label: "Phi Angular Span"
-            macro: "setDeltaPhi"
+            macro: "geometry/setDeltaPhi"
           property:
           type: text
           default_value: [0]
@@ -397,15 +396,15 @@ gate:
       cone:
         - label_list:
           - label: "Internal Radius 1"
-            macro: "setRmin1"
+            macro: "geometry/setRmin1"
           - label: "External Radius 1"
-            macro: "setRmax1"
+            macro: "geometry/setRmax1"
           - label: "Internal Radius 2"
-            macro: "setRmin2"
+            macro: "geometry/setRmin2"
           - label: "External Radius 2"
-            macro: "setRmax2"
+            macro: "geometry/setRmax2"
           - label: "Height"
-            macro: "setHeight"
+            macro: "geometry/setHeight"
           property:
           type: text
           default_value: [0]
@@ -413,9 +412,9 @@ gate:
           default_unit_index: 3
         - label_list:
           - label: "Start Phi Angle"
-            macro: "setPhiStart"
+            macro: "geometry/setPhiStart"
           - label: "Phi Angular Span"
-            macro: "setDeltaPhi"
+            macro: "geometry/setDeltaPhi"
           property:
           type: text
           default_value: [0]
@@ -425,15 +424,15 @@ gate:
       ellipsoid:
         - label_list:
           - label: "Half Axis Length X"
-            macro: "setXLength"
+            macro: "geometry/setXLength"
           - label: "Half Axis Length Y"
-            macro: "setYLength"
+            macro: "geometry/setYLength"
           - label: "Half Axis Length Z"
-            macro: "setZLength"
+            macro: "geometry/setZLength"
           - label: "Z Bottom Cut"
-            macro: "setZBottomCut"
+            macro: "geometry/setZBottomCut"
           - label: "Z Top Cut"
-            macro: "setZTopCut"
+            macro: "geometry/setZTopCut"
           property:
           type: text
           default_value: [0]
@@ -443,11 +442,11 @@ gate:
       "elliptical tube":
         - label_list:
           - label: "Semimajor Axis Length"
-            macro: "setLong"
+            macro: "geometry/setLong"
           - label: "Semiminor Axis Length"
-            macro: "setShort"
+            macro: "geometry/setShort"
           - label: "Height"
-            macro: "setHeight"
+            macro: "geometry/setHeight"
           property:
           type: text
           default_value: [0]
@@ -457,9 +456,9 @@ gate:
       hexagon:
         - label_list:
           - label: "Radius"
-            macro: "setRadius"
+            macro: "geometry/setRadius"
           - label: "Height"
-            macro: "setHeight"
+            macro: "geometry/setHeight"
           property:
           type: text
           default_value: [0]
@@ -469,13 +468,13 @@ gate:
       wedge:
         - label_list:
           - label: "Shorter Side Length X"
-            macro: "setNarrowerXLength"
+            macro: "geometry/setNarrowerXLength"
           - label: "Wedge Length X"
-            macro: "setXLength"
+            macro: "geometry/setXLength"
           - label: "Wedge Length Y"
-            macro: "setYLength"
+            macro: "geometry/setYLength"
           - label: "Wedge Length Z"
-            macro: "setZLength"
+            macro: "geometry/setZLength"
           property:
           type: text
           default_value: [0]
@@ -485,20 +484,20 @@ gate:
       tet-mesh-box:
         - label_list:
           - label: "Path to .ele File"
-            macro: "setPathToELEFile"
+            macro: "geometry/setPathToELEFile"
           property:
           type: select
           default_value: [null]
         - label_list:
           - label: "Unit of Length"
-            macro: "setUnitOfLength"
+            macro: "geometry/setUnitOfLength"
           property:
           type: dropdown
           default_value: [pc]
           value_list: LENGTH_UNITS
         - label_list:
           - label: "Path to Attribute Map"
-            macro: "setPathToAttributeMap"
+            macro: "geometry/setPathToAttributeMap"
           property:
           type: select
           default_value: [null]
@@ -530,7 +529,7 @@ gate:
           
           - label_list:
             - label: "Repeater Type"
-              macro: ""
+              macro: "repeaters/insert"
             property:
               type: macro
               default_value: [""]
@@ -572,12 +571,15 @@ gate:
               default_unit_index: 3
           
           - label_list:
-            - label: "Rotation Axis"
+            - label: "Rotation Axis (X, Y, Z)"
               macro: "placement/setRotationAxis"
+            - label: "Axis (X, Y, Z)"
+              macro: "placement/setAxis"
             property:
-              type: dropdown
-              default_value: [" - "]
-              value_list: AXIS_UNITS
+              type: text
+              default_value: [0, 0, 0]
+              units: NO_UNITS
+              default_unit_index: null
           
           - label_list:
             - label: "Rotation Angle"
@@ -589,10 +591,8 @@ gate:
               default_unit_index: 3
           
           - label_list:
-            - label: "Axis"
-              macro: "placement/setAxis"
             - label: "Align To Axis"
-              macro: "placement/alignToX"
+              macro: "placement/alignTo"
             property:
               type: dropdown
               default_value: [" - "]
@@ -607,7 +607,7 @@ gate:
 
           - label_list:
             - label: "Enable Translational Movement"
-              macro: "moves/insert"
+              macro: "moves/insert translation"
             property:
               type: checkbox
               default_value: [False]
@@ -623,7 +623,7 @@ gate:
 
           - label_list:
             - label: "Enable Rotational Movement"
-              macro: "moves/insert"
+              macro: "moves/insert rotation"
             property:
               type: checkbox
               default_value: [False]
@@ -647,7 +647,7 @@ gate:
 
           - label_list:
             - label: "Enable Orbiting Movement"
-              macro: "moves/insert"
+              macro: "moves/insert orbiting"
             property:
               type: checkbox
               default_value: [False]
@@ -674,7 +674,7 @@ gate:
 
           - label_list:
             - label: "Enable Wobbling Movement"
-              macro: "moves/insert"
+              macro: "moves/insert osc-trans"
             property:
               type: checkbox
               default_value: [False]
@@ -717,7 +717,7 @@ gate:
 
           - label_list:
             - label: "Enable Eccentric Rotation"
-              macro: "moves/insert"
+              macro: "moves/insert eccent-rot"
             property:
               type: checkbox
               default_value: [False]
@@ -742,7 +742,7 @@ gate:
 
           - label_list:
             - label: "Enable Generic Movement"
-              macro: "moves/insert"
+              macro: "moves/insert genericMove"
             property:
               type: checkbox
               default_value: [False]
@@ -756,7 +756,7 @@ gate:
 
           - label_list:
             - label: "Enable Generic Repeater Move"
-              macro: "moves/insert"
+              macro: "moves/insert genericRepeaterMove"
             property:
               type: checkbox
               default_value: [False]
@@ -772,8 +772,9 @@ gate:
             - label: "Use Relative Translation"
               macro: "genericRepeaterMove/useRelativeTranslation"
             property:
-              type: checkbox
-              default_value: [False]
+              type: dropdown
+              default_value: [0]
+              value_list: ZERO_ONE_MODE
           
         visualization_parameters:
           - label_list:
@@ -784,7 +785,7 @@ gate:
 
           - label_list:
             - label: "Color"
-              macro: "setColor"
+              macro: "vis/setColor"
             property:
               type: dropdown
               default_value: [0]
@@ -792,21 +793,21 @@ gate:
           
           - label_list:
             - label: "IsVisible"
-              macro: "setVisible"
+              macro: "vis/setVisible"
             property:
               type: checkbox
               default_value: [True]
 
           - label_list:
             - label: "Hide Daughters"
-              macro: "setDaughtersInvisible"
+              macro: "vis/setDaughtersInvisible"
             property:
               type: checkbox
               default_value: [False]
 
           - label_list:
             - label: "Line Style"
-              macro: "setLineStyle"
+              macro: "vis/setLineStyle"
             property:
               type: dropdown
               default_value: [0]
@@ -814,7 +815,7 @@ gate:
 
           - label_list:
             - label: "Line Width"
-              macro: "setLineWidth"
+              macro: "vis/setLineWidth"
             property:
               type: text
               default_value: [0]
@@ -823,9 +824,9 @@ gate:
 
           - label_list:
             - label: "Force Solid"
-              macro: "forceSolid"
+              macro: "vis/forceSolid"
             - label: "Force Wireframe"
-              macro: "forceWireframe"
+              macro: "vis/forceWireframe"
             property:
               type: checkbox
               default_value: [False]
@@ -916,6 +917,39 @@ gate:
               default_value: [360]
               units: ANGLE_UNITS
               default_unit_index: 3
+          
+          - label_list:
+            - label: "Modulo Number"
+              macro: "ring/setModuloNumber"
+            property:
+              type: text
+              default_value: [0]
+              units: NO_UNITS
+              default_unit_index: null
+
+          - label_list:
+            - label: "Z Shift 1"
+              macro: "ring/setZShift1"
+            - label: "Z Shift 2"
+              macro: "ring/setZShift2"
+            - label: "Z Shift 3"
+              macro: "ring/setZShift3"
+            - label: "Z Shift 4"
+              macro: "ring/setZShift4"
+            - label: "Z Shift 5"
+              macro: "ring/setZShift5"
+            - label: "Z Shift 6"
+              macro: "ring/setZShift6"
+            - label: "Z Shift 7"
+              macro: "ring/setZShift7"
+            - label: "Z Shift 8"
+              macro: "ring/setZShift8"
+            property:
+              type: text
+              default_value: [0]
+              units: LENGTH_UNITS
+              default_unit_index: 3
+
 
           - label_list:
             - label: "Auto Rotation"
@@ -950,8 +984,8 @@ gate:
             property:
               type: text
               default_value: [0, 5, 15]
-              units: NO_UNITS
-              default_unit_index: null
+              units: LENGTH_UNITS
+              default_unit_index: 3
 
           - label_list:
             - label: "Auto Center"
@@ -1073,8 +1107,9 @@ gate:
             - label: "Relative Translation"
               macro: "genericRepeater/useRelativeTranslation"
             property:
-              type: checkbox
-              default_value: [True]         
+              type: dropdown
+              default_value: [0]
+              value_list: ZERO_ONE_MODE   
 
       attach_systems:
         - label_list:
@@ -1127,7 +1162,7 @@ gate:
 
         - label_list:
           - label: "Process"
-            macro: "addProcess"
+            macro: ""
           property:
             type: dropdown
             default_value: [0]
@@ -2180,9 +2215,9 @@ gate:
         
         - label_list:
           - label: "Invert Filter"
-            macro: "invert"
+            macro: ""
           property:
-            type: checkable
+            type: checkbox
             default_value: [False]
 
       filter_type:
@@ -2264,19 +2299,6 @@ gate:
             property:
               type: material_dropdown
               default_value: [0]
-
-          
-              
-          
-
-          
-
-
-
-
-
-
-
 
 
     digitizer:
