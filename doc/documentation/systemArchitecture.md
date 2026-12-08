@@ -103,7 +103,9 @@ Since the model can only have one root, the GateTree object is a singleton. This
 ### Dynamic structure
 The OpenGATE project is a contextual simulation configuration. This means that the order in which the commands are written impacts the result of the simulation (In most cases, the simulation fails). This is not surprising, most programming language function that way. What is special in OpenGATE is that changes in parameters in one object of the simulation impacts many more objects elsewhere. This means that parameters of the model needs to update frequently to insure the right parameters.
 
-For example, `gate/systems/"Systems Structure Type"` impacts what level values are available in the `gate/world/"Level selection"` GateParameter. So be careful when changing a parameter because the new value may invalidate previously changed data. The [Yaml Configuration](./yamlConfiguration.md) page offers more information on how the updates are handled.
+For example, `gate/systems/"Systems Structure Type"` impacts what level values are available in the `gate/world/"Level selection"` GateParameter. The apostrophes are not included in the path. They are here to highlight the fact that the last node is seen as one element and not three elements seperated by spaces. The user needs to be careful when changing a parameter because the new value may invalidate previously changed data. The [Yaml Configuration](./yamlConfiguration.md) page offers more information on how the updates are handled.
+
+Some parameters needs to reflects the available Gate Object structure available. For example, to create a digitizer, it needs to be paired with an attached volume. To do so, the model recursively check the volumes and filters those that aren't attached to the system and let the user decide which one to use as sensible detector. Other parameters use the same technique of recursive searching for more general uses. The distribution folder demonstrate this. Other types of parameter may need to use a user defined distribution. The model searches every distribution in the distribution folder for that purpose.
 
 ## Control structure
 The model 

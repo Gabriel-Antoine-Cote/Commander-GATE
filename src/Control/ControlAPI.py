@@ -4,6 +4,7 @@ from src.Model.DynamicData.Interface.GateParameterInterface import GateParameter
 from src.Model.DynamicData.Proxy.GateObjectProxy import GateObjectProxy
 from src.Model.DynamicData.Concreate.GateObject import GateObject
 from src.Model.DynamicData.Concreate.GateParameter import GateParameter
+from src.Control.Export.ExportOpenGate10 import ExportOpenGate10
 from copy import deepcopy
 
 import json
@@ -102,6 +103,8 @@ class ControlAPI():
         childObject = gateTree.createGateObjectEmpty("/".join([parentPath, childName]))
         gateTree.addVolumeParam(childObject, volumeType, repeaterType)
         gateTree.initObjectParam(childObject)
+        childObject.param["Shape of the Volume"].updateValue(0, volumeType)
+        childObject.param["Repeater Type"].updateValue(0, repeaterType)
 
     @staticmethod
     def getObjectNames(objectPath: str) -> list[str]:
@@ -440,6 +443,8 @@ class ControlAPI():
                     gateParameter._subscriberValueChanged.append(gateParameterSubscriber)
             
 
+    def exportPython(filePath: str):
+        ExportOpenGate10.export(filePath)
 
     ### Private methods (helpers) ###
     @staticmethod

@@ -264,10 +264,13 @@ class MainWindow(QMainWindow):
 
         path = dlg.selectedFiles()[0]
         if action == "export_json" and not path.lower().endswith(".json"):
-            path += ".json"
+            pass
+            # path += ".json"
+            # path += ".py"
 
         if action == "export_json":
-            ControlAPI.exportProject(path)
+            # ControlAPI.exportProject(path)
+            ControlAPI.exportPython(path)
         elif action == "import_json":
             ControlAPI.importProject(path)
             self.populate_hierarchy_tree()

@@ -1258,32 +1258,6 @@ gate:
             default_unit_index: null
 
         
-
-        # Dose Actor only
-        
-        - label_list:
-          - label: "Size of the Matrix"
-            macro: "setSize"
-          - label: "Size of the Voxel"
-            macro: "voxelsize"
-          - label: "Set Position"
-            macro: "setPosition"
-          - label: "Set Resolution"
-            macro: "setResolution"
-          property:
-            type: text
-            default_value: [0, 0, 0]
-            units: LENGTH_UNITS
-            default_unit_index: 3
-        
-        - label_list:
-          - label: "Hit Type"
-            macro: "setpHitType"
-          property:
-            type: dropdown
-            default_value: [3]
-            value_list: HIT_TYPE
-        
         - label_list:
           - label: "&0 Specific Properties"
             macro: ""
@@ -1731,8 +1705,6 @@ gate:
         
         TLEDoseActor:
           - label_list:
-            - label: "Enable Dose"
-              macro: "enableDose"
             - label: "Enable Hybridino"
               macro: "enableHybridino"
             property:
