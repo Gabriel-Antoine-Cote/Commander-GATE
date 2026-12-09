@@ -17,6 +17,15 @@ class ExportOpenGate9():
         file.write("""""")
         tabulation = ""
 
+        ### Generate all the distribution
+        distributionToSee = list(gateTree.getObjectFromGateObjectPath(gateTree, gateTree._getYamlData("gate/object_path/DISTRIBUTIONS/object_path")).children.values())
+
+        for distribution in distributionToSee:
+            file.write(f"{tabulation}### GENERATING DISTRIBUTION {distribution.name} ###\n\n")
+            file.write(ExportOpenGate9._addDistribution(distribution, tabulation))
+            file.write(f"\n{tabulation}### FINISHED GENERATING DISTRIBUTION {distribution.name} ###\n")
+            
+
         ### Generate all the volumes
         volumeToSee = [gateTree.getObjectFromGateObjectPath(gateTree, gateTree._getYamlData("gate/object_path/WORLD/object_path"))]
         
@@ -103,16 +112,36 @@ class ExportOpenGate9():
 
 
 
+    @staticmethod
+    def _addDistribution(gateObject: GateObjectInterface, tab: str) -> str:
+        result = ""
+        prefix = f"{tab}/gate/distributions/{gateObject.name}"
+        distributionType = gateObject.param["Distribution type"].valueList[0]
 
+        result += f"{tab}/gate/distributions/name {gateObject.name}\n"
+        result += f"{tab}/gate/distributions/insert {distributionType}"
+
+        for param in list(gateObject.param.values()):
+            if param.displayedLabel == "File in 2D matrix format":
+                if param.valueList[0]:
+                    result += f"{prefix}/readMatrix2d\n"
+                else:
+                    result += f"{prefix}/read\n"
+                    
+            if param.path:
+                result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
+
+
+        return result
 
     @staticmethod
     def _addVolume(gateObject: GateObjectInterface, tab: str) -> str:
         result = ""
-        prefix = f"/gate/{gateObject.name}"
+        prefix = f"{tab}/gate/{gateObject.name}"
 
         if gateObject.name != "world":
-            result += f"/gate/{gateObject.parent.name}/name {gateObject.name}\n"
-            result += f"/gate/{gateObject.parent.name}/daugthers/insert {gateObject.param["Shape of the Volume"]}\n"
+            result += f"{tab}/gate/{gateObject.parent.name}/name {gateObject.name}\n"
+            result += f"{tab}/gate/{gateObject.parent.name}/daugthers/insert {gateObject.param["Shape of the Volume"]}\n"
 
         movingType = []
 
@@ -150,7 +179,7 @@ class ExportOpenGate9():
     def _addPhysic(gateObject: GateObjectInterface, tab: str) -> str:
         result = ""
 
-        result += f"/name/physics/addPhysicsList {gateObject.param["Physics List"].valueList[0]}\n"
+        result += f"{tab}/name/physics/addPhysicsList {gateObject.param["Physics List"].valueList[0]}\n"
 
         return result
 
@@ -162,18 +191,18 @@ class ExportOpenGate9():
             processType = gateObject.param["Process"].valueList[0]
             particleType = gateObject.param["Particle"].valueList[0]
 
-            result += f"/gate/physics/addProcess {processType} {particleType}"
+            result += f"{tab}/gate/physics/addProcess {processType} {particleType}"
 
             model = gateObject.param["Model"].valueList[0]
             dataSet = gateObject.param["DataSet"].valueList[0]
 
             if model != " - ":
 
-                result += f"/gate/physics/processes/{processType}/setModel {model} {particleType}\n"
+                result += f"{tab}/gate/physics/processes/{processType}/setModel {model} {particleType}\n"
                 if gateObject.param["Enable Energy Max"].valueList[0]:
-                    result += f"/gate/physics/processes/{processType}/{model}/setEmax {gateObject.param["Maximal Energy"].valueList[0]} {gateObject.param["Maximal Energy"].inputType[gateObject.param["Maximal Energy"].defaultUnitIndex]} {particleType}\n"
+                    result += f"{tab}/gate/physics/processes/{processType}/{model}/setEmax {gateObject.param["Maximal Energy"].valueList[0]} {gateObject.param["Maximal Energy"].inputType[gateObject.param["Maximal Energy"].defaultUnitIndex]} {particleType}\n"
                 if gateObject.param["Enable Energy Min"].valueList[0]:
-                    result += f"/gate/physics/processes/{processType}/{model}/setEmax {gateObject.param["Minimal Energy"].valueList[0]} {gateObject.param["Minimal Energy"].inputType[gateObject.param["Minimal Energy"].defaultUnitIndex]} {particleType}\n"
+                    result += f"{tab}/gate/physics/processes/{processType}/{model}/setEmax {gateObject.param["Minimal Energy"].valueList[0]} {gateObject.param["Minimal Energy"].inputType[gateObject.param["Minimal Energy"].defaultUnitIndex]} {particleType}\n"
         return result
 
 
@@ -181,8 +210,26 @@ class ExportOpenGate9():
     def _addSource(gateObject: GateObjectInterface, tab: str) -> str:
         result = ""
 
-        
+        sourceType = gateObject.param["Source Type"].valueList[0]
+        result += f"{tab}/gate/source/addSource {gateObject.name} {sourceType}"
+        prefix = f"{tab}/gate/source/{gateObject.name}"
 
+        positroniumLifetimeType = ""
+        positroniumFractionType = ""
+
+        for param in list(gateObject.param.values()):
+            if param.displayedLabel == "Positronium lifetime (type)":
+                positroniumLifetimeType = param.valueList[0]
+            elif param.displayedLabel == "Positronium Fraction (type)":
+                positroniumFractionType = param.valueList[0]
+            elif param.displayedLabel == "Positronium lifetime (time)":
+                result += f"{prefix}/setPositroniumLifetime {positroniumLifetimeType} {param.valueList[0]} {param.unitList[param.defaultUnitIndex]}\n"
+            elif param.displayedLabel == "Positronium Fraction (probability)":
+                result += f"{prefix}/setPositroniumFraction {positroniumFractionType} {param.valueList[0]} {param.unitList[param.defaultUnitIndex]}\n"
+
+            elif param.path:
+                result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
+            
         return result
 
     @staticmethod
@@ -190,8 +237,8 @@ class ExportOpenGate9():
         result = ""
 
         actorType = gateObject.param["Actor Type"].valueList[0]
-        result += f"/gate/actor/addActor {actorType} {gateObject.name}\n"
-        prefix = f"/gate/actor/{gateObject.name}"
+        result += f"{tab}/gate/actor/addActor {actorType} {gateObject.name}\n"
+        prefix = f"{tab}/gate/actor/{gateObject.name}"
 
         for param in list(gateObject.param.values()):
             if param.path:
@@ -223,13 +270,80 @@ class ExportOpenGate9():
     @staticmethod
     def _addDigitizer(gateObject: GateObjectInterface, tab: str) -> str:
         result = ""
+        if gateObject.param["Disable entire Digitizer"].valueList[0]:
+            sensibleDetectorPath = gateObject.param["Detector Volume Path"].valueList[0]
+            sensibleDetector = gateObject.getObjectFromGateObjectPath(sensibleDetectorPath)
+
+            digitizerType = gateObject.param["Digitizer Type"].valueList[0]
+
+            prefix = f"/gate/digitizerMgr/{sensibleDetector.name}/{digitizerType}/{gateObject.name}"
+
+            result += f"{prefix}/setInputCollection {gateObject.name}_{sensibleDetector.name}\n"
+
+            for module in list(gateObject.children.values()):
+                if module.param["Use this module"].valueList[0]:
+                    result += f"{prefix}/insert {module.name}\n"
+
+                    linearLaw = False
+                    axisType = " - "
+                    if module.name == "pileup":
+                        if module.param["Use Pile Up Volume"].valueList[0]:
+                            result += ExportOpenGate9._addInput(f"{prefix}/{module.name}", module, "Pile Up Volume")
+                            result += ExportOpenGate9._addInput(f"{prefix}/{module.name}", module, "Pile Up Time")
+                        else:
+                            result += ExportOpenGate9._addInput(f"{prefix}/{module.name}", module, "Depth")
+                            
+                    else:
+                        for param in list(module.param.values()):
+                            if param.displayedLabel == "Use linear law":
+                                linearLaw = param.valueList[0]
+                            elif param.displayedLabel == "Slope" and not linearLaw:
+                                continue
+
+                            elif param.displayedLabel == "Axis Name":
+                                axisType = param.valueList[0]
+                            elif param.displayedLabel == "Distribution":
+                                if axisType == " - ":
+                                    continue
+                                axisList = list(axis)
+                                dimensionSuffix = ""
+                                if len(axisList) == 2:
+                                    dimensionSuffix = "2D"
+                                for axis in axisList:
+                                    result += f"{prefix}/{module.name}/fwhm{axis}distrib{dimensionSuffix} {param.valueList[0]}\n"
+
+                            elif param.displayedLabel == "Enable Level (1 to 5)":
+                                nbLevel = len(sensibleDetector.param["Level selection"].unitList)
+                                for level in range(nbLevel):
+                                    parameterPrefix = "enable" if param.valueList[level] else "disable"
+                                    result += f"{prefix}/{module.name}/{parameterPrefix}Level {level + 1}\n"
+
+                            if param.path:
+                                result += ExportOpenGate9._addInput(f"{prefix}/{module.name}", module, param.displayedLabel)
 
         return result
 
     @staticmethod
     def _addOutput(gateObject: GateObjectInterface, tab: str) -> str:
         result = ""
+        prefix = f"{tab}/gate/output/"
+        listPlots = ""
 
+        for param in list(gateObject.param.values()):
+            if param.displayedLabel == "Coincidence mask (0/1 …)" or param.displayedLabel == "Single mask (0/1 …)":
+                result += f"{prefix}/{param.path} {" ".join(list(param.valueList[0]))}\n"
+            elif param.displayedLabel == "Enable ASCII output" or param.displayedLabel == "Enable ROOT ouput":
+                if param.valueList[0]:
+                    result += f"{prefix}/{param.path}\n"
+            elif param.displayedLabel == "Enable ROOT online plotter":
+                if param.valueList[0]:
+                    result += f"{prefix}/{param.path}\n"
+                    listPlots = f"{tab}# To show plots, you need to add \"addPlot\" command\n{tab}/gate/output/plotter/listPlots\n"
+
+            elif param.path:
+                result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
+
+        result += listPlots
         return result
         
 
@@ -243,7 +357,7 @@ class ExportOpenGate9():
 
 
     @staticmethod
-    def _addTextInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str):
+    def _addTextInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str) -> str:
 
         unit = gateObject.param[parameterLabel].defaultUnitIndex
         if unit != None:
@@ -260,19 +374,21 @@ class ExportOpenGate9():
 
 
     @staticmethod
-    def _addSelectInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str):
+    def _addSelectInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str) -> str:
         return f"{prefix}/{parameterLabel} {gateObject.param[parameterLabel].valueList[0]}"
 
     @staticmethod
-    def _addDropdownInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str):
+    def _addDropdownInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str) -> str:
+        if gateObject.param[parameterLabel].valueList[0] == " - ":
+            return ""
         return f"{prefix}/{parameterLabel} {gateObject.param[parameterLabel].valueList[0]}"
 
     @staticmethod
-    def _addCheckboxInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str):
+    def _addCheckboxInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str) -> str:
         return f"{prefix}/{parameterLabel} {str(gateObject.param[parameterLabel].valueList[0]).lower()}"
 
     @staticmethod
-    def _addMultipleTextInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str):
+    def _addMultipleTextInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str) -> str:
         result = ""
         unit = gateObject.param[parameterLabel].defaultUnitIndex
         if unit != None:
@@ -285,14 +401,14 @@ class ExportOpenGate9():
         return result
 
     @staticmethod
-    def _addCheckableDropdownInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str):
+    def _addCheckableDropdownInput(prefix : str, gateObject: GateObjectInterface, parameterLabel: str) -> str:
         result = ""
         for input in gateObject.param[parameterLabel].valueList[0]:
             result += f"{prefix}/{parameterLabel} {input}\n"
         return result
 
     @staticmethod
-    def _addInput(prefix: str, gateObject: GateObjectInterface, parameterLabel: str):
+    def _addInput(prefix: str, gateObject: GateObjectInterface, parameterLabel: str) -> str:
         inputFunc = {
             "text": ExportOpenGate9._addTextInput,
             "select": ExportOpenGate9._addSelectInput,

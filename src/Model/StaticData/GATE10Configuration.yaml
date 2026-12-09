@@ -60,6 +60,8 @@ gate:
     FORCE_PRESSURE_UNITS: ['N', 'Pa', 'bar', 'atm']
     POWER_UNITS: ['W']
     FREQUENCY_UNITS: ['Hz', 'kHz', 'MHz']
+    DISTRIBUTIONS_UNITS: ['eV', 'KeV', 'MeV', 'GeV', 'm', 'cm', 'mm', 's', 'ms', 'mus', 'ns', 'ps']
+    EMITTANCE_UNITS: ["mm*mrad"]
     NO_UNITS: []
     AXIS_UNITS: [" - ", "X", "Y", "Z"]
     AXIS_PLANE_UNITS: [" - ", "X", "Y", "Z", "XY", "XZ", "YZ"]
@@ -82,7 +84,8 @@ gate:
     PROCESS_TYPES: ["Bremsstrahlung", "Cerenkov", "Compton", "Decay", "ElectronIonisation", "Fictitious", "Fission", "GammaConversion", "NeutronCapture", "HadronElastic", "HadronIonisation", "IonInelastic", "IonIonisation", "MuBremsstrahlung", "MuIonisation", "MuPairProduction", "NanoAbsorption", "NeutronInelastic", "OpticalAbsorption", "OpticalBoundary", "OpticalMie", "OpticalRayleigh", "OpticalWLS", "PhotoElectric", "PionMinusInelastic", "PionPlusInelastic", "PositronAnnihilation", "G4PositronAnnihilation", "ProtonInelastic", "RadioactiveDecay", "RayleighScattering", "Scintillation", "SingleScattering", "XrayBoundary", "eMultipleScattering", "hMultipleScattering"]
     RANDOM_ENGINES: ["Ranlux64", "JamesRandom", "MixMaxRng", "MersenneTwister"]
     RANDOM_SEED_MODE: ["default", "auto", "manual"]
-    SOURCE_PARTICLES: ["gamma", "e+", "e-", "proton", "neutron", "user defined"]
+    SOURCE_GPS_PARTICLES: ["gamma", "e+", "e-", "proton", "neutron", "ion"]
+    SOURCE_PENCIL_BEAM_PARTICLES: ["gamma", "e+", "e-", "proton", "neutron", "GenericIon"]
     SOURCE_ENERGY_TYPES: ["Mono", "Lin", "Pow", "Exp", "Gauss", "Brem", "Bbody", "Cdg", "UserSpectrum", "Arb", "Epn", "Fluor18"]
     SOURCE_ANG_TYPES: ["iso"]
     SOURCE_DOMAINS: ["Point", "Beam", "Plane", "Surface", "Volume"]
@@ -91,6 +94,10 @@ gate:
     SPECIAL_SOURCE_TYPES: [" - ", "backtoback"]
     ROTATION_DIRECTIONS: ["negative", "positive"]
     EXTENDED_MODELS: ["sg", "pPs", "oPs", "Ps"]
+    SOURCE_POSITRONIUM_TYPE: ["Ps"]
+    SOURCE_DECAY_KINDS: ["k2Gamma", "k3Gamma"]
+    SOURCE_POSITRON_INTERACTIONS: ["kParaPs", "kDirect", "kOrthoPs"]
+    SOURCE_EXTENDED_POSITRONIUM_TYPE: ["pPs", "oPs"]
     SYSTEMS_STRUCTURE_TYPE: ["scanner", "CTscanner", "CPET", "cylindricalPET", "SPECThead", "ecat", "ecatAccel", "OPET", "OpticalSystem"]
     SD_TYPE: ["CrystalSD", "PhantomSD"]
     POSITION_POLICY: ["energyCentroid", "energyWeightedCentroid", "takeEnergyWinner"]
@@ -99,7 +106,6 @@ gate:
     DIGITIZER_EFFICIENCY_MODE: ["energy", "crystal"]
     DIGITIZER_DEADTIME_MODE: ["paralysable", "nonparalysable"]
     DIGITIZER_DOI_MODEL: ["dualLayer", "DoIBlurrNegExp"]
-    ZERO_ONE_MODE: ["0", "1"]
     HIT_TYPE: ["pre", "post", "middle", "random"]
     PARTICLE_NAME: ["photon", "electron", "positron", "proton", "neutron"]
     DOSE_CALCULATION_ALGORITHM: ["VolumeWeighting", "MassWeighting"]
@@ -772,9 +778,8 @@ gate:
             - label: "Use Relative Translation"
               macro: "genericRepeaterMove/useRelativeTranslation"
             property:
-              type: dropdown
-              default_value: [0]
-              value_list: ZERO_ONE_MODE
+              type: checkbox
+              default_value: [False]
           
         visualization_parameters:
           - label_list:
@@ -1107,9 +1112,8 @@ gate:
             - label: "Relative Translation"
               macro: "genericRepeater/useRelativeTranslation"
             property:
-              type: dropdown
-              default_value: [0]
-              value_list: ZERO_ONE_MODE   
+              type: checkbox
+              default_value: [False] 
 
       attach_systems:
         - label_list:
@@ -2357,9 +2361,8 @@ gate:
               - label: "Reject Event Other Processes"
                 macro: "rejectEvtOtherProcesses"
               property:
-                type: dropdown
-                default_value: [0]
-                value_list: ZERO_ONE_MODE
+                type: checkbox
+                default_value: [False]
 
           adderCompton:
             - label_list:
@@ -2611,9 +2614,8 @@ gate:
               - label: "Reject Multiple Clusters"
                 macro: "setRejectionMultipleClusters"
               property:
-                type: dropdown
-                default_value: [0]
-                value_list: ZERO_ONE_MODE
+                type: checkbox
+                default_value: [False]
 
           efficiency:
             - label_list:
@@ -2671,7 +2673,7 @@ gate:
                 default_unit_index: null
             
             - label_list:
-              - label: "use Pile Up Volume"
+              - label: "Use Pile Up Volume"
                 macro: ""
               property:
                 type: checkbox
@@ -2738,9 +2740,8 @@ gate:
               - label: "Buffer Mode"
                 macro: "setBufferMode"
               property:
-                type: dropdown
-                default_value: [0]
-                value_list: ZERO_ONE_MODE
+                type: checkbox
+                default_value: [False]
 
           noise:
             - label_list:
@@ -2878,9 +2879,8 @@ gate:
               - label: "Mode"
                 macro: "setMode"
               property:
-                type: dropdown
-                default_value: [0]
-                value_list: ZERO_ONE_MODE
+                type: checkbox
+                default_value: [False]
 
           gridDiscretizator:
             - label_list:
@@ -3000,9 +3000,8 @@ gate:
               - label: "Event Rejection"
                 macro: "setEventRejection"
               property:
-                type: dropdown
-                default_value: [0]
-                value_list: ZERO_ONE_MODE
+                type: checkbox
+                default_value: [False]
 
 
           virtualSegmentation:
@@ -3019,6 +3018,15 @@ gate:
                 type: dropdown
                 default_value: [0]
                 value_list: AXIS_ALL_UNITS
+
+            - label_list:
+              - label: "Pitch"
+                macro: "pitch"
+              property:
+                type: text
+                default_value: [0]
+                units: LENGTH_UNITS
+                default_unit_index: 3
             
             - label_list:
               - label: "Use Macro Genereator"
@@ -3044,7 +3052,7 @@ gate:
       distributions_general:        
         - label_list:
           - label: "Distribution type"
-            macro: "distribution/insert"
+            macro: ""
           property:
             type: macro
             default_value: [""]
@@ -3115,7 +3123,7 @@ gate:
             property:
                 type: dropdown
                 default_value: [0]
-                value_list: ENERGY_UNITS
+                value_list: DISTRIBUTIONS_UNITS
           
           - label_list:
             - label: "Auto X"
@@ -3340,6 +3348,8 @@ gate:
           - label_list:
             - label: "Radius"
               macro: "gps/radius"
+            - label: "Inner Radius"
+              macro: "gps/radius0"
             - label: "Half z"
               macro: "gps/halfz"
             - label: "Half x"
@@ -3350,6 +3360,19 @@ gate:
               type: text
               default_value: [0]
               units: LENGTH_UNITS
+              default_unit_index: 3
+
+          - label_list:
+            - label: "Parallelepiped Alpha Angle"
+              macro: "gps/paralp"
+            - label: "Parallelepiped Theta Angle"
+              macro: "gps/parthe"
+            - label: "Parallelepiped Phi Angle"
+              macro: "gps/parphi"
+            property:
+              type: text
+              default_value: [0]
+              units: ANGLE_UNITS
               default_unit_index: 3
 
           - label_list:
@@ -3398,7 +3421,7 @@ gate:
             property:
               type: dropdown
               default_value: ["proton"]
-              value_list: SOURCE_PARTICLES
+              value_list: SOURCE_PENCIL_BEAM_PARTICLES
 
           - label_list:
             - label: "Ion(Z,A,Q,E_keV)"
@@ -3459,8 +3482,8 @@ gate:
             property:
               type: text
               default_value: [0]
-              units: NO_UNITS
-              default_unit_index: null
+              units: EMITTANCE_UNITS
+              default_unit_index: 0
 
           - label_list:
             - label: "X-Theta Rotation"
@@ -3496,15 +3519,6 @@ gate:
             property:
               type: checkbox
               default_value: [False]
-          
-          - label_list:
-            - label: "Total Number of Primaries"
-              macro: "setTotalNumberOfPrimaries"
-            property:
-              type: text
-              default_value: [2000]
-              units: NO_UNITS
-              default_unit_index: null
 
         tps_pencil_beam:
           - label_list:
@@ -3519,7 +3533,16 @@ gate:
             property:
               type: dropdown
               default_value: ["proton"]
-              value_list: SOURCE_PARTICLES
+              value_list: SOURCE_PENCIL_BEAM_PARTICLES
+
+          - label_list:
+            - label: "Ion(Z,A,Q,E_keV)"
+              macro: "setIonProperties"
+            property:
+              type: text
+              default_value: [0, 0, 0, 0]
+              units: NO_UNITS
+              default_unit_index: null
 
           - label_list:
             - label: "Plan description file"
@@ -3533,15 +3556,15 @@ gate:
           - label_list:
             - label: "Not allowed Field IDs (csv)"
               macro: "setNotAllowedFieldID"
-            - label: "Allowed Field ID"
+            - label: "Allowed Field IDs"
               macro: "setAllowedFieldID"
             - label: "Select Layer ID"
               macro: "selectLayerID"
             - label: "Select Spot ID"
               macro: "selectSpotID"
             property:
-              type: text
-              default_value: [""]
+              type: multiple_text
+              default_value: [[]]
               units: NO_UNITS
               default_unit_index: null
 
@@ -3576,7 +3599,7 @@ gate:
               type: checkbox
               default_value: [False]
 
-        fast_i124:
+        fastI124:
           - label_list:
             - label: "Fast i124 Parameters"
               macro: ""
@@ -3599,7 +3622,7 @@ gate:
               units: TIME_UNITS
               default_unit_index: 0
 
-        fast_y90:
+        fastY90:
           - label_list:
             - label: "Fast y90 Parameters"
               macro: ""
@@ -3607,7 +3630,7 @@ gate:
               type: label
               
           - label_list:
-            - label: "Min Brem Energy"
+            - label: "Min Bremsstrahlung Energy"
               macro: "setMinBremEnergy"
             property:
               type: text
@@ -3640,7 +3663,120 @@ gate:
               units: LENGTH_UNITS
               default_unit_index: 3
 
-        extended:
+        PositroniumSource:
+          - label_list:
+            - label: "Positronium Source Parameters"
+              macro: ""
+            property:
+              type: label
+
+          - label_list:
+            - label: "Type of Source"
+              macro: "setType"
+            property:
+              type: dropdown
+              default_value: ["Ps"]
+              value_list: SOURCE_POSITRONIUM_TYPE
+
+          - label_list:
+            - label: "Activity"
+              macro: "setActivity"
+            property:
+              type: text
+              default_value: [0]
+              units: ACTIVITY_DOSE_UNITS
+              default_unit_index: 0
+          
+          - label_list:
+            - label: "Type of Domain"
+              macro: "gps/pos/type"
+            property:
+              type: dropdown
+              default_value: ["Point"]
+              value_list: SOURCE_DOMAINS
+          
+          - label_list:
+            - label: "Centre (x, y, z)"
+              macro: "gps/centre"
+            property:
+              type: text
+              default_value: [0, 0, 0,]
+              units: LENGTH_UNITS
+              default_unit_index: 3
+          
+          - label_list:
+            - label: "Positronium Fractions"
+              macro: "setPositroniumFractions"
+            property:
+              type: text
+              default_value: [0.25, 0.75]
+              units: NO_UNITS
+              default_unit_index: null
+          
+          - label_list:
+            - label: "Positronium Lifetimes"
+              macro: "setPositroniumLifetimes"
+            property:
+              type: text
+              default_value: [0, 0]
+              units: TIME_UNITS
+              default_unit_index: 3
+          
+          - label_list:
+            - label: "Decay Kinds"
+              macro: "setDecayKinds"
+            property:
+              type: dropdown
+              default_value: [0, 0]
+              units: SOURCE_DECAY_KINDS
+              default_unit_index: 0
+
+          - label_list:
+            - label: "Positron Interactions"
+              macro: "setPositronInteractions"
+            property:
+              type: dropdown
+              default_value: [0, 0]
+              units: SOURCE_POSITRON_INTERACTIONS
+              default_unit_index: 0
+
+          - label_list:
+            - label: "Prompt Photon Probabilites"
+              macro: "setPromptPhotonProbabilites"
+            property:
+              type: text
+              default_value: [1.0, 1.0]
+              units: NO_UNITS
+              default_unit_index: null
+
+          - label_list:
+            - label: "Prompt Photon Energies"
+              macro: "setPromptPhotonEnergies"
+            property:
+              type: text
+              default_value: [0, 0]
+              units: ENERGY_UNITS
+              default_unit_index: 0
+          
+          - label_list:
+            - label: "Electron Capture Probabilities"
+              macro: "setElectronCaptureProbabilities"
+            property:
+              type: text
+              default_value: [0, 0]
+              units: NO_UNITS
+              default_unit_index: null
+          
+          - label_list:
+            - label: "Mean Positron Range"
+              macro: "setMeanPositronRange"
+            property:
+              type: text
+              default_value: [0, 0]
+              units: LENGTH_UNITS
+              default_unit_index: 3
+
+        Extended:
           - label_list:
             - label: "Extended Source Parameters"
               macro: ""
@@ -3692,20 +3828,36 @@ gate:
               default_unit_index: 1
 
           - label_list:
-            - label: "Positronium lifetime (pPs/oPs,value,unit)"
-              macro: "setPostroniumLifetime"
+            - label: "Positronium lifetime (type)"
+              macro: ""
             property:
-              type: text
-              default_value: ["pPs", 0.125, "ns"]
-              units: TIME_UNITS
-              default_unit_index: 0
+              type: dropdown
+              default_value: ["pPs"]
+              value_list: SOURCE_EXTENDED_POSITRONIUM_TYPE
 
           - label_list:
-            - label: "Ps fraction (pPs/oPs,prob)"
+            - label: "Positronium lifetime (time)"
+              macro: "setPositroniumLifetime"
+            property:
+              type: text
+              default_value: [0.125]
+              units: TIME_UNITS
+              default_unit_index: 0
+          
+          - label_list:
+            - label: "Positronium Fraction (type)"
+              macro: ""
+            property:
+              type: dropdown
+              default_value: ["pPs"]
+              value_list: SOURCE_EXTENDED_POSITRONIUM_TYPE
+
+          - label_list:
+            - label: "Positronium Fraction (probability)"
               macro: "setPositroniumFraction"
             property:
               type: text
-              default_value: ["pPs", 0.5]
+              default_value: [0.5]
               units: NO_UNITS
               default_unit_index: null
       
@@ -3718,14 +3870,14 @@ gate:
 
       - label_list:
         - label: "Enable ASCII output"
-          macro: "output/ascii/enable"
+          macro: "ascii/enable"
         property:
           type: checkbox
           default_value: [True]
 
       - label_list:
         - label: "ASCII output filename"
-          macro: "output/ascii/setFileName"
+          macro: "ascii/setFileName"
         property:
           type: text
           default_value: [""]
@@ -3734,34 +3886,30 @@ gate:
 
       - label_list:
         - label: "Write hits file"
-          macro: "output/ascii/setOutFileHitsFlag"
+          macro: "ascii/setOutFileHitsFlag"
         - label: "Write singles file"
-          macro: "output/ascii/setOutFileSinglesFlag"
+          macro: "ascii/setOutFileSinglesFlag"
         - label: "Write coincidences file"
-          macro: "output/ascii/setOutFileCoincidencesFlag"
-        property:
-          type: checkbox
-          default_value: [True]
-
-      - label_list:
-        - label: "Digitizer name (for singles tree flag)"
-          macro: "output/ascii/__digitizerName"
-        property:
-          type: text
-          default_value: [""]
-          units: NO_UNITS
-          default_unit_index: null
-
-      - label_list:
-        - label: "Output for singles (resolved at export)"
-          macro: "output/ascii/setOutFileSingles<digitizerName>Flag"
+          macro: "ascii/setOutFileCoincidencesFlag"
+        - label: "Output for singles (Adder module)"
+          macro: "ascii/setOutFileSinglesAdderFlag"
+        - label: "Output for singles (Readout module)"
+          macro: "ascii/setOutFileSinglesReadoutFlag"
+        - label: "Output for singles (Spblurring module)"
+          macro: "ascii/setOutFileSinglesSpblurringFlag"
+        - label: "Output for singles (Blurring module)"
+          macro: "ascii/setOutFileSinglesBlurringFlag"
+        - label: "Output for singles (Thresholder module)"
+          macro: "ascii/setOutFileSinglesThresholderFlag"
+        - label: "Output for singles (Upholder module)"
+          macro: "ascii/setOutFileSinglesUpholderFlag"
         property:
           type: checkbox
           default_value: [True]
 
       - label_list:
         - label: "Coincidence mask (0/1 …)"
-          macro: "output/ascii/setCoincidenceMask"
+          macro: "ascii/setCoincidenceMask"
         property:
           type: text
           default_value: ["000000"]
@@ -3770,7 +3918,7 @@ gate:
 
       - label_list:
         - label: "Single mask (0/1 …)"
-          macro: "output/ascii/setSingleMask"
+          macro: "ascii/setSingleMask"
         property:
           type: text
           default_value: ["0000"]
@@ -3779,7 +3927,7 @@ gate:
 
       - label_list:
         - label: "File size limit (bytes)"
-          macro: "output/ascii/setOutFileSizeLimit"
+          macro: "ascii/setOutFileSizeLimit"
         property:
           type: text
           default_value: [2000000000]
@@ -3794,14 +3942,14 @@ gate:
 
       - label_list:
         - label: "Enable ROOT ouput"
-          macro: "output/root/enable"
+          macro: "root/enable"
         property:
           type: checkbox
           default_value: [True]
 
       - label_list:
         - label: "ROOT output filename"
-          macro: "output/root/setFileName"
+          macro: "root/setFileName"
         property:
           type: text
           default_value: [""]
@@ -3810,32 +3958,32 @@ gate:
 
       - label_list:
         - label: "Generate Hit tree"
-          macro: "output/root/setRootHitFlag"
+          macro: "root/setRootHitFlag"
         - label: "Generate Singles tree"
-          macro: "output/root/setRootSinglesFlag"
+          macro: "root/setRootSinglesFlag"
         - label: "Generate Coincidences tree"
-          macro: "output/root/setRootCoincidencesFlag"
+          macro: "root/setRootCoincidencesFlag"
         - label: "Generate Ntuple tree"
-          macro: "output/root/setRootNtupleFlag"
+          macro: "root/setRootNtupleFlag"
         property:
           type: checkbox
           default_value: [True]
 
       - label_list:
         - label: "Adder Tree"
-          macro: "output/root/setOutFileSinglesAdderFlag"
+          macro: "root/setOutFileSinglesAdderFlag"
         - label: "Readout Tree"
-          macro: "output/root/setOutFileSinglesReadoutFlag"
+          macro: "root/setOutFileSinglesReadoutFlag"
         - label: "Spblurring Tree"
-          macro: "output/root/setOutFileSinglesSpblurringFlag"
+          macro: "root/setOutFileSinglesSpblurringFlag"
         - label: "Blurring Tree"
-          macro: "output/root/setOutFileSinglesBlurringFlag"
-        - label: "Threshholder Tree"
-          macro: "output/root/setOutFileSinglesThresholderFlag"
+          macro: "root/setOutFileSinglesBlurringFlag"
+        - label: "Thresholder Tree"
+          macro: "root/setOutFileSinglesThresholderFlag"
         - label: "Upholder Tree"
-          macro: "output/root/setOutFileSinglesUpholderFlag"
+          macro: "root/setOutFileSinglesUpholderFlag"
         - label: "Spatial Resolution 2D Standard Dev Output"
-          macro: "output/root/SpRes2DStdDevOutput"
+          macro: "root/SpRes2DStdDevOutput"
         property:
           type: checkbox
           default_value: [False]
@@ -3848,20 +3996,20 @@ gate:
 
       - label_list:
         - label: "Enable ROOT online plotter"
-          macro: "output/plotter/enable"
+          macro: "plotter/enable"
         - label: "Show Plotter"
-          macro: "output/plotter/showPlotter"
+          macro: "plotter/showPlotter"
         property:
           type: checkbox
           default_value: [False]
 
       - label_list:
         - label: "Amount of Columns"
-          macro: "output/plotter/setNColumns"
+          macro: "plotter/setNColumns"
         - label: "Plot Height"
-          macro: "output/plotter/setPlotHeight"
+          macro: "plotter/setPlotHeight"
         - label: "Plot Width"
-          macro: "output/plotter/setPlotWidth"
+          macro: "plotter/setPlotWidth"
         property:
           type: text
           default_value: [0]
