@@ -47,7 +47,7 @@ class ExportOpenGate9():
 
         processObjects = list(physicsObject.children.values())
 
-        while len(sourceToSee) > 0:
+        while len(processObjects) > 0:
             process = processObjects.pop(0)
         
             file.write(f"{tabulation}### GENERATING PROCESS {process.name} ###\n\n")
@@ -55,16 +55,6 @@ class ExportOpenGate9():
             file.write(f"\n{tabulation}### FINISHED GENERATING PROCESS {process.name} ###\n")
 
         file.write(f"\n{tabulation}### FINISHED GENERATING PHYSICS CONFIGURATION ###\n")
-
-        ### Setup the sources
-        sourceToSee = list(gateTree.getObjectFromGateObjectPath(gateTree, gateTree._getYamlData("gate/object_path/SOURCE/object_path")).children.values())
-        
-        while len(sourceToSee) > 0:
-            source = sourceToSee.pop(0)
-        
-            file.write(f"{tabulation}### GENERATING SOURCE {source.name} ###\n\n")
-            file.write(ExportOpenGate9._addSource(source, tabulation))
-            file.write(f"\n{tabulation}### FINISHED GENERATING SOURCE {source.name} ###\n")
 
         ### Setup the actors
 
@@ -96,12 +86,29 @@ class ExportOpenGate9():
             file.write(ExportOpenGate9._addSource(digitizer, tabulation))
             file.write(f"\n{tabulation}### FINISHED GENERATING DIGITIZER {digitizer.name} ###\n")
 
+        ### Initialize the simulation
+        file.write(f"{tabulation}### INITIALIZE THE SIMULATION ###\n\n")
+        file.write(f"{tabulation}/gate/run/initialize\n")
+        file.write(f"\n{tabulation} ### FINISHED INITIALIZE THE SIMULATION ### \n")
+
+        ### Setup the sources
+        sourceToSee = list(gateTree.getObjectFromGateObjectPath(gateTree, gateTree._getYamlData("gate/object_path/SOURCE/object_path")).children.values())
+        
+        while len(sourceToSee) > 0:
+            source = sourceToSee.pop(0)
+        
+            file.write(f"{tabulation}### GENERATING SOURCE {source.name} ###\n\n")
+            file.write(ExportOpenGate9._addSource(source, tabulation))
+            file.write(f"\n{tabulation}### FINISHED GENERATING SOURCE {source.name} ###\n")
+
+        ### Setup the output
         output = gateTree.getObjectFromGateObjectPath(gateTree, gateTree._getYamlData("gate/object_path/OUTPUT/object_path"))
 
         file.write(f"{tabulation}### GENERATING OUTPUT CONFIGURATION ###\n\n")
         file.write(ExportOpenGate9._addOutput(output, tabulation))
         file.write(f"\n{tabulation}### FINISHED GENERATING OUTPUT CONFIGURATION ###\n")
 
+        ### Setup the acquisition
         acquisition = gateTree.getObjectFromGateObjectPath(gateTree, gateTree._getYamlData("gate/object_path/ACQUISITION/object_path"))
         
         file.write(f"{tabulation}### GENERATING ACQUISITION CONFIGURATION ###\n\n")
@@ -326,19 +333,31 @@ class ExportOpenGate9():
     @staticmethod
     def _addOutput(gateObject: GateObjectInterface, tab: str) -> str:
         result = ""
-        prefix = f"{tab}/gate/output/"
+        prefix = f"{tab}/gate/output"
         listPlots = ""
+        systemType = gateObject.getObjectFromGateObjectPath("/gate/systems").param["Systems Structure Type"].valueList[0]
 
         for param in list(gateObject.param.values()):
+            if param.path.startswith("sinogram"):
+                if systemType == "ecatAccel":
+                    param.path = param.path.replace("sinogram", "sinoAccel")
+                elif systemType != "ecat":
+                    continue
+
             if param.displayedLabel == "Coincidence mask (0/1 …)" or param.displayedLabel == "Single mask (0/1 …)":
                 result += f"{prefix}/{param.path} {" ".join(list(param.valueList[0]))}\n"
-            elif param.displayedLabel == "Enable ASCII output" or param.displayedLabel == "Enable ROOT ouput":
+            elif param.displayedLabel == "Enable ASCII output" or param.displayedLabel == "Enable ROOT ouput" or param.displayedLabel == "Enable Sinogram output" or param.displayedLabel == "Enable Image CT output":
                 if param.valueList[0]:
                     result += f"{prefix}/{param.path}\n"
             elif param.displayedLabel == "Enable ROOT online plotter":
                 if param.valueList[0]:
                     result += f"{prefix}/{param.path}\n"
                     listPlots = f"{tab}# To show plots, you need to add \"addPlot\" command\n{tab}/gate/output/plotter/listPlots\n"
+            elif len(param.displayedLabel.rsplit("/", 1)) >= 2:
+                if param.displayedLabel.rsplit("/", 1)[1] == "setFileName":
+                    result += f"{prefix}/{param.path} {param.valueList[0].rsplit("/",1)[1]}\n"
+                elif param.path:
+                    result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
 
             elif param.path:
                 result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
@@ -351,8 +370,29 @@ class ExportOpenGate9():
     @staticmethod
     def _addAcquisition(gateObject: GateObjectInterface, tab: str) -> str:
         result = ""
-        result += f"{tab}# The acquisition configuration needs to be specified for each volume it seems\n"
 
+        prefix = f"{tab}/gate"
+        useTimeSlice = False
+        seedMode = "default"
+
+        for param in list(gateObject.param.values()):
+            if param.displayedLabel == "Use slice times from file":
+                useTimeSlice = param.valueList[0]
+            elif param.displayedLabel == "Read slice times (file)":
+                if useTimeSlice:
+                    result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
+            elif param.displayedLabel == "Seed mode":
+                seedMode = param.valueList[0]
+            elif param.displayedLabel == "Manual seed (0..900000000)":
+                if seedMode == "manual":
+                    result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
+                else:
+                    result += f"{prefix}/random/setEngineSeed {seedMode}"
+            
+            elif param.path:
+                result += ExportOpenGate9._addInput(prefix, gateObject, param.displayedLabel)
+            
+        result += f"{prefix}/application/start\n"
         return result
 
 

@@ -1,5 +1,7 @@
+[Back to the main page](../mainPage.md)
+---
 # Commander-GATE export/import details
-[Back to the main page](mainPage.md)
+
 
 Plan for this page:
 - Explain how the model is able to be translated into an OpenGATE configuration

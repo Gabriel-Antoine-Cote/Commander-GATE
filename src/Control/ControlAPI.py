@@ -5,6 +5,7 @@ from src.Model.DynamicData.Proxy.GateObjectProxy import GateObjectProxy
 from src.Model.DynamicData.Concreate.GateObject import GateObject
 from src.Model.DynamicData.Concreate.GateParameter import GateParameter
 from src.Control.Export.ExportOpenGate10 import ExportOpenGate10
+from src.Control.Export.ExportOpenGate9 import ExportOpenGate9
 from copy import deepcopy
 
 import json
@@ -444,7 +445,7 @@ class ControlAPI():
             
 
     def exportPython(filePath: str):
-        ExportOpenGate10.export(filePath)
+        ExportOpenGate9.export(filePath)
 
     ### Private methods (helpers) ###
     @staticmethod

@@ -3879,10 +3879,8 @@ gate:
         - label: "ASCII output filename"
           macro: "ascii/setFileName"
         property:
-          type: text
-          default_value: [""]
-          units: NO_UNITS
-          default_unit_index: null
+          type: select
+          default_value: [null]
 
       - label_list:
         - label: "Write hits file"
@@ -3951,10 +3949,8 @@ gate:
         - label: "ROOT output filename"
           macro: "root/setFileName"
         property:
-          type: text
-          default_value: [""]
-          units: NO_UNITS
-          default_unit_index: null
+          type: select
+          default_value: [null]
 
       - label_list:
         - label: "Generate Hit tree"
@@ -3997,6 +3993,11 @@ gate:
       - label_list:
         - label: "Enable ROOT online plotter"
           macro: "plotter/enable"
+        property:
+          type: select
+          default_value: [null]
+      
+      - label_list:
         - label: "Show Plotter"
           macro: "plotter/showPlotter"
         property:
@@ -4015,6 +4016,85 @@ gate:
           default_value: [0]
           units: NO_UNITS
           default_unit_index: null
+      
+      - label_list:
+        - label: "[Sinogram Output]"
+          macro: ""
+        property:
+          type: label
+
+      - label_list:
+        - label: "Enable Sinogram output"
+          macro: "sinogram/enable"
+        property:
+          type: checkbox
+          default_value: [False]
+
+      - label_list:
+        - label: "File Name"
+          macro: "sinogram/setFileName"
+        property:
+          type: select
+          default_value: [null]
+
+      - label_list:
+        - label: "Radial Bins"
+          macro: "sinogram/RadialBins"
+        property:
+          type: text
+          default_value: [0]
+          units: NO_UNITS
+          default_unit_index: null
+      
+      - label_list:
+        - label: "Trues Only"
+          macro: "sinogram/TruesOnly"
+        - label: "Raw Output Enable"
+          macro: "sinogram/RawOutputEnable"
+        property:
+          type: checkbox
+          default_value: [False]
+      
+      - label_list:
+        - label: "[Image CT Output]"
+          macro: ""
+        property:
+          type: label
+
+      - label_list:
+        - label: "Enable Image CT output"
+          macro: "imageCT/enable"
+        property:
+          type: checkbox
+          default_value: [False]
+      
+      - label_list:
+        - label: "File Name"
+          macro: "imageCT/setFileName"
+        property:
+          type: select
+          default_value: [null]
+      
+      - label_list:
+        - label: "Number of X Pixels"
+          macro: "imageCT/numPixelX"
+        - label: "Number of Y Pixels"
+          macro: "imageCT/numPixelY"
+        - label: "VrtFactor"
+          macro: "imageCT/vrtFactor"
+        - label: "Start Seed"
+          macro: "imageCT/setStartSeed"
+        property:
+          type: text
+          default_value: [0]
+          units: NO_UNITS
+          default_unit_index: null
+
+      
+      
+
+
+
     
     acquisition:
       - label_list:
@@ -4070,18 +4150,18 @@ gate:
           default_unit_index: 0
 
       - label_list:
-        - label: "Read slice times (file)"
-          macro: "application/readTimeSlicesIn"
-        property:
-          type: select
-          default_value: [null]
-
-      - label_list:
         - label: "Use slice times from file"
           macro: ""
         property:
           type: checkbox
           default_value: [False]
+
+      - label_list:
+        - label: "Read slice times (file)"
+          macro: "application/readTimeSlicesIn"
+        property:
+          type: select
+          default_value: [null]
 
       - label_list:
         - label: "Seed mode"
@@ -4093,7 +4173,7 @@ gate:
 
       - label_list:
         - label: "Manual seed (0..900000000)"
-          macro: "random/setEngineSeed (manual value)"
+          macro: "random/setEngineSeed"
         property:
           type: text
           default_value: [0]

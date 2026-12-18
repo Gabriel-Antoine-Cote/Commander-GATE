@@ -74,21 +74,8 @@ class GateTree(GateObjectInterface, metaclass=SingletonMeta):
 
     ### Volume factory
 
-    # tiny joiners
     @staticmethod
-    def _noMacroFormater(name: str = None, sub: str = None) -> str: return ""
-
-    @staticmethod
-    def _noNameMacroFormater(name: str = None, sub: str = "") -> str: return f"/{sub}"
-
-    @staticmethod
-    def _normalMacroFormater(name: str, sub: str = "") -> str: return f"/{name}/{sub}"
-
-    @staticmethod
-    def _geometryMacroFormater(name: str, sub: str) -> str: return f"/{name}/geometry/{sub}"
-
-    @staticmethod
-    def _visMacroFormater(name: str, sub: str) -> str:  return f"/{name}/vis/{sub}"
+    def _noNameMacroFormater(name: str = None, sub: str = "") -> str: return f"{sub}"
 
     def getObjectFromGateObjectPath(self, gateObjectOrigin: GateObjectInterface, gateObjectPath: str) -> GateObject:
         """
@@ -706,36 +693,36 @@ class GateTree(GateObjectInterface, metaclass=SingletonMeta):
         """
         volumeParamList: list[dict] = self.yamlData["gate"]["parameter"]["volume"][volumeType]
 
-        self.createStaticParam(gateObject, volumeParamList, self._geometryMacroFormater)  
+        self.createStaticParam(gateObject, volumeParamList, self._noNameMacroFormater)  
 
         # material parameters
         paramSection: list[dict] = self.yamlData["gate"]["parameter"]["volume"]["volume_general"]["material"]
-        self.createStaticParam(gateObject, paramSection, self._normalMacroFormater)
+        self.createStaticParam(gateObject, paramSection, self._noNameMacroFormater)
 
         # shape parameters
         paramSection = self.yamlData["gate"]["parameter"]["volume"]["volume_general"]["shape"]
-        self.createStaticParam(gateObject, paramSection, self._noMacroFormater)
+        self.createStaticParam(gateObject, paramSection, self._noNameMacroFormater)
         
         # placement parameters
         paramSection = self.yamlData["gate"]["parameter"]["volume"]["volume_general"]["placement_parameters"]
-        self.createStaticParam(gateObject, paramSection, self._normalMacroFormater)
+        self.createStaticParam(gateObject, paramSection, self._noNameMacroFormater)
 
         # moving parameters
         paramSection = self.yamlData["gate"]["parameter"]["volume"]["volume_general"]["moving_parameters"]
-        self.createStaticParam(gateObject, paramSection, self._normalMacroFormater)
+        self.createStaticParam(gateObject, paramSection, self._noNameMacroFormater)
 
         # visualization parameters
         paramSection = self.yamlData["gate"]["parameter"]["volume"]["volume_general"]["visualization_parameters"]
-        self.createStaticParam(gateObject, paramSection, self._visMacroFormater)
+        self.createStaticParam(gateObject, paramSection, self._noNameMacroFormater)
 
         # repeater parameters
         paramSection = self.yamlData["gate"]["parameter"]["volume"]["volume_repeater"][repeaterType]
-        self.createStaticParam(gateObject, paramSection, self._normalMacroFormater)
+        self.createStaticParam(gateObject, paramSection, self._noNameMacroFormater)
 
         # attach system parameters
         paramSection = self.yamlData["gate"]["parameter"]["volume"]["attach_systems"]
-        self.createStaticParam(gateObject, paramSection, self._normalMacroFormater)
-        self.createDynamicParam(gateObject, paramSection, self._normalMacroFormater)
+        self.createStaticParam(gateObject, paramSection, self._noNameMacroFormater)
+        self.createDynamicParam(gateObject, paramSection, self._noNameMacroFormater)
 
     def addParamFromYamlSection(self, gateObject: GateObject, yamlSection: dict):
         """

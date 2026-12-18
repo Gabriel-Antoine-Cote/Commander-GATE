@@ -1,4 +1,4 @@
-[Back to the main page](mainPage.md)
+[Back to the main page](../mainPage.md)
 ---
 # Commander-GATE system architecture
 
@@ -108,10 +108,25 @@ For example, `gate/systems/"Systems Structure Type"` impacts what level values a
 Some parameters needs to reflects the available Gate Object structure available. For example, to create a digitizer, it needs to be paired with an attached volume. To do so, the model recursively check the volumes and filters those that aren't attached to the system and let the user decide which one to use as sensible detector. Other parameters use the same technique of recursive searching for more general uses. The distribution folder demonstrate this. Other types of parameter may need to use a user defined distribution. The model searches every distribution in the distribution folder for that purpose.
 
 ## Control structure
-The model 
+The control section's goal is to offer to the view decoupled action that acts directly on the model. There are a few file in the Control folder, but the most important one is the CTCommanderManager.py and ControlAPI.py. The first one is the project's manager and creates the view and the model. Since the control section is mostly static classes, there is no need to instanciate them. The second file's purpose is to offer the view an API to access the model. Since GateTree is a singleton, the static class does not need to receive the model as an argument and thus seperate the view from the model.
 
+The ModelIterator class is used to allow the view to access each node of the model one at a time. An interface is available to decouple the concreate implementation from what the action is supposed to do. SignalBroker is a broker that implements dynamic publisher and subcriber for the parameters. This is used for attached volume dropdown and checkbox.
 
-Plan for this page:
-- Explain how the View Model Control works deeply
-- EXplain how the data flows from the model to the view.
-- Explain how the data is updated by the users interaction
+The Export folder contains the static class that creates the exported version for OpenGATE. As intuitive as it can be, the ExportOpenGate9 class export the Commander-GATE configuration to OpenGATE v9.4.2 and ExportOpenGate10 class export the same configuration to OpenGATE v10.1.2. 
+
+## View structure
+The view section is the graphical interface. The view section is a made with PyQt6 and has three sections. The overall model structure view (the hierarchy section), the configuration of a node/gate object (the inspector section) and the results (the console section). The first thing that the user will look at is the hierarchy section since it is the only section that is not empty.
+
+### The hierarchy section
+The hierarchy section contains the tree structure of the model (the root node is not shown because it is not related to any simulation configuration). Gate Objects where multiple instances are possible like process, source, actor, digitizer and distribution are available in their specific folders. The volume are also structured in a tree structure where the world volume is the root of the volume structure and its children volume are below it in the hierarchy section and inside the parent's volume in the simulation. The systems, output and acquisition are stand alone configuration block. Their configuration are simulation wide. The visualisation configuration are not under the **gate** gate object because the macro command used in the OpenGATE v9.4 does not start with the key word **gate**. 
+
+In the hierarchy section, the volumes have a checkbox next to their name. This checkbox is used to determined if the volume is used in the simulation or not. A checked box indicate that the volume is present and the absence of it removes the volume from the simulation.
+
+When selecting a node in the hierarchy tree structure, it is highlighted in a pale blue hue to indicate to the user that is has been chosen. Each time a gate object is added in the model, the hierarchy section updates itself. To do so, the hierarchy section takes a snapshot of the tree structure and memorise what element is expended, selected and the vertical scroll of section. 
+
+### The inspector section
+The Inspector section shows the gate parameter that are stored inside the selected gate object. This section is structered like a list. Each item in the list either has the purpose to order the presentation (seperater layout like **label** and **macro_label** type) or ask the users to precise the configuration (like any other type of gate parameter). For more information on the gate parameter, you can either check the [**How to navigate the interface**](../tutorial/navigateInterface.md) tutorial page or the [**View Details**](../documentation/viewDetails.md) documentation page. The inspector section is refreshed everytime the user change what node (gate object) is selected in the hierarchy section or when the user updates a parameter. It is important to update everytime, because as written before, some parameter depends on other and the only way for the inspector section to receive that change is to fetch information from the model.
+
+### The console section
+The console section shows log and other useful information about actions recently performed. A futur version of the Commander-GATE should show a description of the element that the cursor hovers. 
+
