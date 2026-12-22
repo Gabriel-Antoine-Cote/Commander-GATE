@@ -169,9 +169,26 @@ The dynamic object name dropdown is a [object name dropdown](#object_name_dropdo
 </div>
 
 ## Hierarchy section implementation
+The hierarchy section is (as of 2026) a QTreeWidget. In Qt, there are two big families of widget. One that stores and showes information and the other that only showes the information. To present a tree structure, a QTreeWidget has been chosen, but a QTreeView would be more suited for the task since we don't want to store information in the view structure. 
+
+When there is an update to the tree structure (adding a new node, removing a node, changing the name of a node, ...), the hierarchy section goes into three steps : Saving context information, loading the new structure, load context information.
+
+### Saving the context information
+When the user clicks on nodes or expands them, context information is stored to reflect that interaction. There are three (3) key element that is stored when the user interacts with hierarchy section : Every node that is expanded, the node that is selected, and the vertical scroll.
+
+### Loading the model
+When the user interact with the structure, the changes are directly done on the model. When the model is updated, the hierarchy section removes all the data and reload each node one by one.
+
+### Loading the context information
+With the model loaded, the QTreeWidget is cleaned. That means that every expanded node is closed, no node is selected and the vertical scroll is reset to 0. With the context information saved before, the program is able to restructure the tree as it was. This is important because without it, updating the hierarchy section wouldn't be seamless.
+
+### Optional node
+Some nodes in the hierarchy structure have a checkbox next to it. This make it possible for the user to enable or disable a certain node. For example, the *world* node has a checkbox. This feature still needs to be worked on. One of the main problem is that the enable function is not stored in the model.
 
 ## Inspector section implementation
+The inspector section contains the gate parameter that describes the node in the hierarchy section. The inspector section uses a QListView to show the gate parameter. At the top of the inspector widget, it tells the name of the node and allows the user to change it for most user defined gate object. Then, the QListView shows the gate parameters. Everytime the user interact with a gate parameter and that there has been a modification, the inspector section sends the updates to the model and updates itself. The function *populate* updates it.
 
+Some node have special input row. These input row are used to add new gate object and other actions that impacts the hierarchy structure. Those special rows are defined in the *_maybe_add* function.
 
 
 Plan for this page:
